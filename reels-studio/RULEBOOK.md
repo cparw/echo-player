@@ -29,6 +29,17 @@ From the owner's reference reel (@themercurialthing, Oct 2026, Hindi, "3 GTA 6 r
 
 Our own pillars that fit the same audience: countdown and launch news, places (the real Florida behind Leonida), hidden trailer details (wildlife, signs, weather), music and radio, launch guides. Ranked ideas: `research/content_bank.md`.
 
+### Raw clip format (the @silvoxmax style, owner 29 Nov)
+One uncut GTA 6 moment, posted like "look what just happened in my game". Study: scratchpad `ref5/silvoxmax_study.md`.
+* **Footage:** best is the owner's own gameplay capture (PS5 or Xbox Series, 4K if possible, subtitles ON, HUD ON, car radio OFF). Until captures arrive, the closest version is the longest clean single take from official clips (shot 74 rooftop, 39.3 s).
+* **Edit:** trim only, no editor cuts. Setup readable in frame one, payoff late, stop 2 to 4 s after it. No intro, no end card, no voice, no music, no hook text.
+* **Audio:** game audio only, -14 LUFS. Official clips: run the audio through ElevenLabs audio isolation so Rockstar's music is gone and only dialogue and crowd stay, then lay a generated ambience bed (no music) under it.
+* **On screen:** game style subtitles (white Inter SemiBold 50, black outline, bottom of text at y 1350, just above the watermark) and the watermark. Nothing else.
+* **Length:** whatever the moment needs (15 to 90 s). Exempt from the 61 s floor, which only exists for TikTok rewards.
+* **Caption:** reaction line plus 😭💀 first, one short context line, the question, then our standard CTA lines; #GTA6 #GrandTheftAuto6 plus up to 3 rotating tags.
+* **Safety:** copy the shape, not the payoff. No weapons, police, violence, crashes, animal attacks, nudity or explicit framing, and no uncensored swearing in subtitles.
+* **Tool:** `engine/raw_clip.sh` (trim, 9:16 crop, loudness, subtitles, watermark, QA).
+
 ### Structure of a reel
 * **Hook in the first 1 to 2 seconds**, 12 words or fewer, with the strongest gameplay shot on screen immediately.
   * The hook is a surprising, checkable GTA 6 fact or contrast that makes people curious ("Vice City is twice the size of Los Santos", "after inflation GTA 6 costs less than GTA 5 did", "Florida's highest point is 345 feet, so why does GTA 6 have a mountain?", "real Florida warns about falling iguanas"). Lead with the features that got the biggest reaction. No vague openers.
@@ -129,14 +140,14 @@ The owner confirmed on 13 Nov that this channel is the model for how we make vid
 
 1. Frame sheet across the whole reel: no weapons, violence, nudity, suggestive shots, police, crashes, logos or badges.
 2. Every frame shows GTA 6 footage; no black, empty or bar frames.
-3. 1080x1920, 30 fps, -14 LUFS, true peak under -1 dB, under 90 seconds, over 61 seconds.
+3. 1080x1920, 30 fps, -14 LUFS, true peak under -1 dB, under 90 seconds, over 61 seconds (raw clip format excepted, see section 2).
 4. Text readable over the footage and synced to the voice; nothing under the Instagram UI zones.
 5. Facts, labels and numbers match between the video and the caption.
 6. No freezes (owner, 13 Nov): every still or screenshot moves (push in or pan); no frozen picture over 0.5 s outside the end card. Check: `ffmpeg -i reel.mp4 -vf freezedetect=n=0.003:d=0.5 -map 0:v -f null -`.
 7. Every GTA 5 vs GTA 6 beat shows official, audited GTA V visuals beside GTA VI (split or A/B), GTA 5 first.
 
 ## 9. Feedback log (newest first)
-* 29 Nov (owner): sent @silvoxmax as the new model, "the way it's posting GTA 6 videos, I want to post like that also" (reel DgLLZWNBsTr, 83 s, caption "That's enough GTA 6 for one day. 😭💀 #gta6 #grandtheftauto6"). Study in progress; the format goes in section 2 once confirmed.
+* 29 Nov (owner): sent @silvoxmax as the new model, "the way it's posting GTA 6 videos, I want to post like that also" (reel DgLLZWNBsTr, 83 s, caption "That's enough GTA 6 for one day. 😭💀 #gta6 #grandtheftauto6"). Study done (only the model reel could be measured; Instagram blocked anonymous access to the rest): it is the poster's own raw gameplay capture, one uncut take, game audio and subtitles, no voice, music or added text. Now "Raw clip format" in section 2. First sample R22 "Rooftop, uncut" built from official shot 74 with Rockstar's music removed by audio isolation and the dialogue kept (main session decision: the strip rule exists because of licensed music, which isolation removes). Real captures from the owner's console are what make this format work.
 * 13 Nov (owner, relayed by the Mac session, standing rules for every reel not yet posted): no credit or source text on screen at all; burn in the noticed. + @noticed.daily watermark on every frame, crop proof and clear of captions; AI label off; glamour shots of the characters are wanted (official, non explicit). He also asked for 21 more reels, mostly official image slideshows with music and no voice, plus 2 carousels: the Mac session builds those. Unposted reels (R18, R21, R4, R11, R8, R7, R9, R10) re-rendered with the new rules by `tools/nc_batch.sh`; links in `queue/nc_ready.md`.
 * 13 Nov (relayed by the Mac session, owner rule, permanent): the AI label is OFF on every reel. The Mac session posted R1, R2, R3, R5, R6, R12 to R20 on 13 Nov, ahead of the calendar, fixing small things locally (R5 sugarcane cut, R6 and R16 freezes). Its QA also caught a footnote in R21 wrapping over the FOOTAGE: ROCKSTAR GAMES credit: footnotes must fit on one line.
 * 13 Nov (owner, cloud chat): "You have all permissions, just finish it off properly fast ... Do not even ask me for these permissions again, ever." and later "It's forever allowed." Standing go for the reels work, paid voice included. Never ask him for permissions again. Voice calls run only from the main cloud session (subagents never call ElevenLabs); changed lines are re-recorded with `engine/splice_lines.py` / `splice_multi.py`, never the whole reel.
